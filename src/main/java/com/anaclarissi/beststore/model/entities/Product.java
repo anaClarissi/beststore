@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 import java.util.Date;
 
 @Entity
-@Table(name = "produtos")
+@Table(name = "products")
 public class Product {
 
     @Id
