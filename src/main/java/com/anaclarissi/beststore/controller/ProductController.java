@@ -170,4 +170,28 @@ public class ProductController {
 
     }
 
+    @GetMapping("/delete")
+    public String deleteProduct (@RequestParam int id) {
+
+        try {
+
+            Product product = repository.findById(id).get();
+
+            Path imagePath = Paths.get("public/images/" + product.getImageFileName());
+
+            try {
+                Files.delete(imagePath);
+            } catch (Exception e) {
+                System.out.println("Exception: " + e.getMessage());
+            }
+
+            repository.delete(product);
+
+        } catch (Exception e) {
+            System.out.println("Exception: " + e.getMessage());
+        }
+
+        return "redirect:/products";
+    }
+
 }
