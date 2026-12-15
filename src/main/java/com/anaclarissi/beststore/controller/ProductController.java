@@ -1,5 +1,6 @@
 package com.anaclarissi.beststore.controller;
 
+import com.anaclarissi.beststore.model.dto.ProductDto;
 import com.anaclarissi.beststore.model.entities.Product;
 import com.anaclarissi.beststore.model.services.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +25,15 @@ public class ProductController {
         List<Product> productList = repository.findAll(Sort.by(Sort.Direction.DESC, "id"));
         model.addAttribute("products", productList);
         return "products/index";
+
+    }
+
+    @GetMapping("/create")
+    public String showCreatePage(Model model) {
+
+        ProductDto productDto = new ProductDto();
+        model.addAttribute("productDto", productDto);
+        return "products/CreateProduct";
 
     }
 
